@@ -233,7 +233,7 @@ Sortie : "Concrete Restaurant", score maximal = 90
 
 Q20. Insertion de mon propre restaurant
 
-Commande : `db.restaurants.insertOne({ name: "Le TP-AC (Alice C.)", borough: "Montpellier", cuisine: "French", address: { coord: [3.8767, 43.6108] }, grades: [{ grade: "A", score: 7, date: new Date() }] })`
+Commande : `db.restaurants.insertOne({ name: "Le TP-NB (Nassim B.)", borough: "Montpellier", cuisine: "French", address: { coord: [3.8767, 43.6108] }, grades: [{ grade: "A", score: 7, date: new Date() }] })`
 
 Sortie : date: new Date()  }] })
 {
