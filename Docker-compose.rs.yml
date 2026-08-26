@@ -1,0 +1,51 @@
+version: "3.8"
+
+# Replica Set MongoDB 3 nœuds — TP Jour 3
+# oplogSize fixé à 128 Mo explicitement (voir Q8) pour avoir un chiffre
+# reproductible et connu, plutôt que le défaut auto-calculé (~5% du disque libre).
+
+services:
+  mongo1:
+    image: mongo:7.0
+    container_name: mongo1
+    hostname: mongo1
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all", "--port", "27017", "--oplogSize", "128"]
+    ports:
+      - "27017:27017"
+    networks:
+      - rslab_default
+    volumes:
+      - mongo1_data:/data/db
+
+  mongo2:
+    image: mongo:7.0
+    container_name: mongo2
+    hostname: mongo2
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all", "--port", "27017", "--oplogSize", "128"]
+    ports:
+      - "27018:27017"
+    networks:
+      - rslab_default
+    volumes:
+      - mongo2_data:/data/db
+
+  mongo3:
+    image: mongo:7.0
+    container_name: mongo3
+    hostname: mongo3
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all", "--port", "27017", "--oplogSize", "128"]
+    ports:
+      - "27019:27017"
+    networks:
+      - rslab_default
+    volumes:
+      - mongo3_data:/data/db
+
+networks:
+  rslab_default:
+    driver: bridge
+
+volumes:
+  mongo1_data:
+  mongo2_data:
+  mongo3_data:
