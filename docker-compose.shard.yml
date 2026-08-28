@@ -1,0 +1,78 @@
+services:
+  cfg1:
+    image: mongo:7.0
+    container_name: cfg1
+    hostname: cfg1
+    command: >
+      mongod
+      --configsvr
+      --replSet cfgRS
+      --bind_ip_all
+      --port 27019
+    ports:
+      - "27119:27019"
+    volumes:
+      - cfg1_data:/data/configdb
+    networks:
+      - shardnet
+
+  shardA:
+    image: mongo:7.0
+    container_name: shardA
+    hostname: shardA
+    command: >
+      mongod
+      --shardsvr
+      --replSet shardA
+      --bind_ip_all
+      --port 27018
+    ports:
+      - "27120:27018"
+    volumes:
+      - shardA_data:/data/db
+    networks:
+      - shardnet
+
+  shardB:
+    image: mongo:7.0
+    container_name: shardB
+    hostname: shardB
+    command: >
+      mongod
+      --shardsvr
+      --replSet shardB
+      --bind_ip_all
+      --port 27018
+    ports:
+      - "27121:27018"
+    volumes:
+      - shardB_data:/data/db
+    networks:
+      - shardnet
+
+  mongos:
+    image: mongo:7.0
+    container_name: mongos
+    hostname: mongos
+    depends_on:
+      - cfg1
+      - shardA
+      - shardB
+    command: >
+      mongos
+      --configdb cfgRS/cfg1:27019
+      --bind_ip_all
+      --port 27017
+    ports:
+      - "27122:27017"
+    networks:
+      - shardnet
+
+volumes:
+  cfg1_data:
+  shardA_data:
+  shardB_data:
+
+networks:
+  shardnet:
+    driver: bridge
